@@ -1,0 +1,22 @@
+name: Windows verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      MIMOVIRA_NONINTERACTIVE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Create clean test environment
+        run: python -I -m venv .venv
+      - name: Verify desktop and console
+        shell: cmd
+        run: call "Verify Windows.bat"
