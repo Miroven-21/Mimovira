@@ -1,0 +1,14 @@
+Mimovira 0.1.0 | Windows source edition
+
+Extract to a fresh folder. Install Python 3.11 or 3.12 with Tcl/Tk, pip and the Python Launcher.
+Start VTube Studio and enable its plugin API. Open Start Tracking.bat.
+On the dashboard choose Copy IP. If needed, use Show to select your PC's LAN adapter.
+In Live Link Face use ARKit mode, add the PC address as a target on UDP 11111 and enable LIVE and head rotation.
+Click Start tracking. Approve your own phone once and allow the VTube Studio plugin.
+Mimovira remembers approved phone IDs in the private data folder, even if a phone changes IP.
+Use a trusted private network. Device IDs can be copied and UDP traffic is unencrypted.
+Keep Windows Firewall limited to your phone. Update any IP-specific rules after address changes.
+
+To forget phones, stop tracking and open Profiles > Data & privacy > Forget all phones.
+See README.md for setup and backups. Keep your data folder private.
+Run Verify Windows.bat before a release.
