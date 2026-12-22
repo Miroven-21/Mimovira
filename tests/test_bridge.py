@@ -686,7 +686,12 @@ class StorageTests(unittest.TestCase):
                     storage = Storage()
                 except OSError as exc:
                     self.fail(f"Default settings must work without AppData. {exc}")
-                self.assertEqual(storage.directory, program / "data")
+                # Windows may spell the same temp directory with an 8.3 short name.
+                expected = program / "data"
+                self.assertTrue(
+                    storage.directory.samefile(expected),
+                    f"Expected settings in {expected}, got {storage.directory}",
+                )
                 storage.save_settings(Settings(head_gain=1.7))
                 storage.save_token(8001, "local-test-token")
                 self.assertEqual(storage.load_settings().head_gain, 1.7)

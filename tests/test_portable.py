@@ -17,7 +17,12 @@ class PortableStorageTests(unittest.TestCase):
                 patch("bridge.__file__", str(root / "temp" / "bridge.py")),
             ):
                 storage = Storage()
-                self.assertEqual(storage.directory, exe.parent / "data")
+                # Windows may spell the same temp directory with an 8.3 short name.
+                expected = exe.parent / "data"
+                self.assertTrue(
+                    storage.directory.samefile(expected),
+                    f"Expected settings in {expected}, got {storage.directory}",
+                )
                 storage.save_settings(Settings(head_gain=1.6))
                 self.assertEqual(Storage().load_settings().head_gain, 1.6)
 
